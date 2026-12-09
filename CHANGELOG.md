@@ -6,10 +6,20 @@ Every release of venom-auth is listed here, newest first. The format follows
 (`0.x` now, `1.x` after 1.0) and each one is tagged, so any version can be installed,
 read and patched:
 
-    pip install "venom-auth==0.0.2"
+    pip install "venom-auth==0.0.3"
     git checkout v0.0.1
 
 ## [Unreleased]
+
+## [0.0.3] - 2026-12-10
+
+### Added
+
+- `RequestAuth` (what `auth: ctx.Auth` injects) writes out the default guard's methods: `user`, `check`, `guest`, `id`, `attempt`, `login`, `logout` and the rest, so editors autocomplete them and type checkers stop reporting "Attribute user is unknown". A token guard asked for `attempt` or `login` now says it keeps no session.
+
+### Fixed
+
+- `venom_auth.__version__` reports the installed version.
 
 ## [0.0.2] - 2026-12-09
 
@@ -21,6 +31,7 @@ read and patched:
 
 The first release. Authentication.
 
-[Unreleased]: https://github.com/Laozofficial/venom-auth/compare/v0.0.2...0.x
+[Unreleased]: https://github.com/Laozofficial/venom-auth/compare/v0.0.3...0.x
+[0.0.3]: https://github.com/Laozofficial/venom-auth/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/Laozofficial/venom-auth/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/Laozofficial/venom-auth/releases/tag/v0.0.1
