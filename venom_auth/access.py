@@ -17,7 +17,7 @@ from __future__ import annotations
 import inspect
 from typing import Any, Callable
 
-from piravel_auth.exceptions import AuthorizationException
+from venom_auth.exceptions import AuthorizationException
 
 
 class Response:

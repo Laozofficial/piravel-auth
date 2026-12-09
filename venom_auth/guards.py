@@ -17,8 +17,8 @@ import hashlib
 import secrets
 from typing import Any, Callable
 
-from piravel_auth.exceptions import AuthenticationException
-from piravel_auth.providers import UserProvider, hashToken
+from venom_auth.exceptions import AuthenticationException
+from venom_auth.providers import UserProvider, hashToken
 
 
 class Guard:

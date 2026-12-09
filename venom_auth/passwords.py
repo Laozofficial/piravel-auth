@@ -13,8 +13,8 @@ import secrets
 from datetime import datetime, timedelta
 from typing import Any, Callable
 
-from piravel_auth.hashing import Hash, HashManager
-from piravel_auth.providers import UserProvider
+from venom_auth.hashing import Hash, HashManager
+from venom_auth.providers import UserProvider
 
 RESET_LINK_SENT = "passwords.sent"
 PASSWORD_RESET = "passwords.reset"

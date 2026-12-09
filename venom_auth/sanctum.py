@@ -16,10 +16,10 @@ import secrets
 from datetime import datetime, timedelta
 from typing import Any
 
-from snakeorm import Model
+from venomorm import Model
 
-from piravel_auth.guards import Guard
-from piravel_auth.providers import UserProvider, hashToken
+from venom_auth.guards import Guard
+from venom_auth.providers import UserProvider, hashToken
 
 
 class PersonalAccessToken(Model):

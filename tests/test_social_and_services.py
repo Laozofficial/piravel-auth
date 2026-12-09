@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 
-from piravel_auth import (
+from venom_auth import (
     Auth0,
     Clerk,
     Firebase,
@@ -17,9 +17,9 @@ from piravel_auth import (
     WorkOS,
     jwt,
 )
-from piravel_auth.http import HttpResponse
-from piravel_auth.services.oidc import OidcClient
-from piravel_auth.socialite import socialite
+from venom_auth.http import HttpResponse
+from venom_auth.services.oidc import OidcClient
+from venom_auth.socialite import socialite
 from tests.conftest import FakeRequest, FakeSession, User
 
 

@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "piravel-auth"
-version = "0.0.1"
-description = "Authentication for Piravel: sessions, API tokens, JWT, an OAuth2 server, social login, and hosted providers like WorkOS, Auth0, Clerk, Firebase and Supabase."
+name = "venom-auth"
+version = "0.0.2"
+description = "Authentication for Venom: sessions, API tokens, JWT, an OAuth2 server, social login, and hosted providers like WorkOS, Auth0, Clerk, Firebase and Supabase."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
-authors = [{ name = "Piravel Contributors" }]
-keywords = ["auth", "authentication", "oauth2", "jwt", "sanctum", "passport", "socialite", "laravel", "piravel", "workos", "auth0", "clerk"]
+authors = [{ name = "Venom Contributors" }]
+keywords = ["auth", "authentication", "oauth2", "jwt", "sanctum", "passport", "socialite", "laravel", "venom", "workos", "auth0", "clerk"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
   "Intended Audience :: Developers",
@@ -26,20 +26,20 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-# Sanctum and Passport keep their tokens in tables through SnakeORM models: pip install piravel-auth[tokens]
-tokens = ["snakeorm>=0.0.1,<0.1"]
+# Sanctum and Passport keep their tokens in tables through VenomORM models: pip install venom-auth[tokens]
+tokens = ["venom-orm>=0.0.1,<0.1"]
 bcrypt = ["bcrypt>=4"]
 argon2 = ["argon2-cffi>=23"]
 rsa = ["cryptography>=42"]
-all = ["bcrypt>=4", "argon2-cffi>=23", "cryptography>=42", "snakeorm>=0.0.1,<0.1"]
-dev = ["pytest>=8", "ruff>=0.6", "cryptography>=42", "snakeorm>=0.0.1,<0.1"]
+all = ["bcrypt>=4", "argon2-cffi>=23", "cryptography>=42", "venom-orm>=0.0.1,<0.1"]
+dev = ["pytest>=8", "ruff>=0.6", "cryptography>=42", "venom-orm>=0.0.1,<0.1"]
 
 [project.urls]
-Homepage = "https://github.com/Laozofficial/piravel-auth"
-Framework = "https://github.com/Laozofficial/piravel"
+Homepage = "https://github.com/Laozofficial/venom-auth"
+Framework = "https://github.com/Laozofficial/venom"
 
 [tool.hatch.build.targets.wheel]
-packages = ["piravel_auth"]
+packages = ["venom_auth"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,4 +1,4 @@
-"""piravel-auth: every way a Piravel app authenticates, in one package.
+"""venom-auth: every way a Venom app authenticates, in one package.
 
     Auth        guards, user providers, remember me, Auth.attempt / user / logout
     Gate        abilities and policies
@@ -11,11 +11,11 @@
     services    WorkOS, Auth0, Clerk, Firebase, Supabase, Okta, Keycloak, Cognito, any OIDC issuer
 """
 
-from piravel_auth import jwt
-from piravel_auth.access import Gate as GateClass
-from piravel_auth.access import Policy, Response
-from piravel_auth.authenticatable import Authenticatable, GenericUser, MustVerifyEmail
-from piravel_auth.exceptions import (
+from venom_auth import jwt
+from venom_auth.access import Gate as GateClass
+from venom_auth.access import Policy, Response
+from venom_auth.authenticatable import Authenticatable, GenericUser, MustVerifyEmail
+from venom_auth.exceptions import (
     AuthenticationException,
     AuthorizationException,
     InvalidStateException,
@@ -23,15 +23,15 @@ from piravel_auth.exceptions import (
     SocialiteException,
     TokenException,
 )
-from piravel_auth.guards import Guard, RequestGuard, SessionGuard, StatefulGuard, TokenGuard
-from piravel_auth.hashing import Hash, HashManager
-from piravel_auth.http import Http, HttpClient, HttpResponse
-from piravel_auth.jwt import JwtGuard, Jwks
-from piravel_auth.manager import Auth, AuthManager, GateFacade as Gate, Password, RequestAuth
-from piravel_auth.passwords import PasswordBroker
-from piravel_auth.providers import ArrayUserProvider, ModelUserProvider, UserProvider
-from piravel_auth.socialite import AbstractProvider, Socialite, SocialiteManager, SocialiteUser
-from piravel_auth.services import (
+from venom_auth.guards import Guard, RequestGuard, SessionGuard, StatefulGuard, TokenGuard
+from venom_auth.hashing import Hash, HashManager
+from venom_auth.http import Http, HttpClient, HttpResponse
+from venom_auth.jwt import JwtGuard, Jwks
+from venom_auth.manager import Auth, AuthManager, GateFacade as Gate, Password, RequestAuth
+from venom_auth.passwords import PasswordBroker
+from venom_auth.providers import ArrayUserProvider, ModelUserProvider, UserProvider
+from venom_auth.socialite import AbstractProvider, Socialite, SocialiteManager, SocialiteUser
+from venom_auth.services import (
     Auth0,
     Clerk,
     Cognito,
@@ -45,9 +45,9 @@ from piravel_auth.services import (
     WorkOS,
 )
 
-# Sanctum and Passport keep their tokens in database tables through SnakeORM models, as Laravel's
-# keep theirs through Eloquent. They load on first use, so the rest of piravel-auth works with any
-# ORM, or none: `from piravel_auth import Sanctum` is what imports snakeorm.
+# Sanctum and Passport keep their tokens in database tables through VenomORM models, as Laravel's
+# keep theirs through Eloquent. They load on first use, so the rest of venom-auth works with any
+# ORM, or none: `from venom_auth import Sanctum` is what imports venomorm.
 _LAZY = {
     "AuthorizationServer": "passport", "HasPassportTokens": "passport", "OAuthAccessToken": "passport",
     "OAuthAuthCode": "passport", "OAuthClient": "passport", "OAuthRefreshToken": "passport",
@@ -60,10 +60,10 @@ _LAZY = {
 def __getattr__(name: str):
     moduleName = _LAZY.get(name)
     if moduleName is None:
-        raise AttributeError(f"module 'piravel_auth' has no attribute {name!r}")
+        raise AttributeError(f"module 'venom_auth' has no attribute {name!r}")
     import importlib
 
-    value = getattr(importlib.import_module(f"piravel_auth.{moduleName}"), name)
+    value = getattr(importlib.import_module(f"venom_auth.{moduleName}"), name)
     globals()[name] = value
     return value
 

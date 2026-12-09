@@ -78,7 +78,7 @@ class HttpClient:
                 bearer: str | None = None) -> HttpResponse:
         headers = {key: str(value) for key, value in (headers or {}).items()}
         headers.setdefault("Accept", "application/json")
-        headers.setdefault("User-Agent", "piravel-auth")
+        headers.setdefault("User-Agent", "venom-auth")
         if params:
             url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params, doseq=True)
         body: bytes | None = None

@@ -5,7 +5,7 @@
 
 HS256/384/512 sign and verify with the standard library. RS256/384/512 verify with the standard
 library too (the public key is a JWK or a PEM); signing with RSA or ES256 needs the
-`cryptography` package (pip install piravel-auth[rsa]). A JWKS fetched from a URL is cached and
+`cryptography` package (pip install venom-auth[rsa]). A JWKS fetched from a URL is cached and
 refreshed once when it meets a key id it does not know.
 
 The `jwt` guard issues tokens for your own users:
@@ -25,10 +25,10 @@ import secrets
 import time
 from typing import Any, Callable
 
-from piravel_auth.exceptions import TokenException
-from piravel_auth.guards import Guard
-from piravel_auth.http import Http
-from piravel_auth.providers import UserProvider
+from venom_auth.exceptions import TokenException
+from venom_auth.guards import Guard
+from venom_auth.http import Http
+from venom_auth.providers import UserProvider
 
 HMAC_ALGORITHMS = {"HS256": "sha256", "HS384": "sha384", "HS512": "sha512"}
 RSA_ALGORITHMS = {"RS256": "sha256", "RS384": "sha384", "RS512": "sha512"}
@@ -191,7 +191,7 @@ def _cryptography():
         from cryptography.hazmat.primitives import hashes, serialization
         from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa, utils
     except ImportError as missing:
-        raise ImportError("RSA and EC signing need the cryptography package: pip install piravel-auth[rsa]") from missing
+        raise ImportError("RSA and EC signing need the cryptography package: pip install venom-auth[rsa]") from missing
     return hashes, serialization, ec, padding, rsa, utils
 
 

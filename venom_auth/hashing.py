@@ -4,8 +4,8 @@
     Hash.check('secret', hashed)     # True
     Hash.needsRehash(hashed)         # True when the rounds went up or the driver changed
 
-Drivers: `pbkdf2` (default, standard library), `bcrypt` (pip install piravel-auth[bcrypt]) and
-`argon2` (pip install piravel-auth[argon2]). check() recognises every format by its prefix, so a
+Drivers: `pbkdf2` (default, standard library), `bcrypt` (pip install venom-auth[bcrypt]) and
+`argon2` (pip install venom-auth[argon2]). check() recognises every format by its prefix, so a
 project can switch drivers and old passwords keep working until their next rehash.
 """
 
@@ -81,7 +81,7 @@ class BcryptHasher(Hasher):
         try:
             import bcrypt
         except ImportError as missing:
-            raise ImportError("Bcrypt hashing needs the bcrypt package: pip install piravel-auth[bcrypt]") from missing
+            raise ImportError("Bcrypt hashing needs the bcrypt package: pip install venom-auth[bcrypt]") from missing
         return bcrypt
 
     def make(this, value: str, options: dict[str, Any] | None = None) -> str:
@@ -118,7 +118,7 @@ class Argon2Hasher(Hasher):
         try:
             from argon2 import PasswordHasher
         except ImportError as missing:
-            raise ImportError("Argon2 hashing needs argon2-cffi: pip install piravel-auth[argon2]") from missing
+            raise ImportError("Argon2 hashing needs argon2-cffi: pip install venom-auth[argon2]") from missing
         options = options or {}
         return PasswordHasher(time_cost=int(options.get("time", this.time)),
                               memory_cost=int(options.get("memory", this.memory)),

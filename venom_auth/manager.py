@@ -26,10 +26,10 @@ from __future__ import annotations
 import importlib
 from typing import Any, Callable
 
-from piravel_auth.access import Gate
-from piravel_auth.guards import Guard, RequestGuard, SessionGuard, TokenGuard
-from piravel_auth.passwords import PasswordBrokerManager
-from piravel_auth.providers import ArrayUserProvider, ModelUserProvider, UserProvider
+from venom_auth.access import Gate
+from venom_auth.guards import Guard, RequestGuard, SessionGuard, TokenGuard
+from venom_auth.passwords import PasswordBrokerManager
+from venom_auth.providers import ArrayUserProvider, ModelUserProvider, UserProvider
 
 
 class AuthManager:
@@ -239,16 +239,16 @@ def _importDotted(path: str) -> type:
 def _builtInGuardFactory(driver: str) -> Callable | None:
     """The token-style drivers, imported lazily so the core has no hard dependency on them."""
     if driver == "sanctum":
-        from piravel_auth.sanctum import sanctumGuardFactory
+        from venom_auth.sanctum import sanctumGuardFactory
         return sanctumGuardFactory
     if driver == "jwt":
-        from piravel_auth.jwt import jwtGuardFactory
+        from venom_auth.jwt import jwtGuardFactory
         return jwtGuardFactory
     if driver == "passport":
-        from piravel_auth.passport import passportGuardFactory
+        from venom_auth.passport import passportGuardFactory
         return passportGuardFactory
     if driver in ("jwks", "oidc", "workos", "auth0", "clerk", "firebase", "supabase", "okta", "keycloak", "cognito"):
-        from piravel_auth.services import serviceGuardFactory
+        from venom_auth.services import serviceGuardFactory
         return serviceGuardFactory(driver)
     return None
 
@@ -347,7 +347,7 @@ class _PasswordFacade(type):
 
 
 class Password(metaclass=_PasswordFacade):
-    from piravel_auth.passwords import (  # noqa: F401  (re-exported constants)
+    from venom_auth.passwords import (  # noqa: F401  (re-exported constants)
         INVALID_TOKEN,
         INVALID_USER,
         PASSWORD_RESET,

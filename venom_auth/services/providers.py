@@ -13,11 +13,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from piravel_auth import jwt
-from piravel_auth.exceptions import TokenException
-from piravel_auth.http import Http
-from piravel_auth.providers import UserProvider
-from piravel_auth.services.oidc import JwksGuard, OidcClient
+from venom_auth import jwt
+from venom_auth.exceptions import TokenException
+from venom_auth.http import Http
+from venom_auth.providers import UserProvider
+from venom_auth.services.oidc import JwksGuard, OidcClient
 
 
 class GenericOidc:
