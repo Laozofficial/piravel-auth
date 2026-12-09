@@ -215,6 +215,72 @@ class RequestAuth:
     def gate(this) -> Gate:
         return this.manager.gate
 
+    # The default guard's methods, written out so editors and type checkers know them.
+    # Anything else a guard offers still reaches it through __getattr__ below.
+
+    def user(this) -> Any:
+        """The signed-in user, or None."""
+        return this.guard().user()
+
+    def check(this) -> bool:
+        """True when someone is signed in."""
+        return this.guard().check()
+
+    def guest(this) -> bool:
+        """True when nobody is signed in."""
+        return this.guard().guest()
+
+    def id(this) -> Any:
+        """The signed-in user's id, or None."""
+        return this.guard().id()
+
+    def hasUser(this) -> bool:
+        return this.guard().hasUser()
+
+    def setUser(this, user: Any) -> Guard:
+        return this.guard().setUser(user)
+
+    def validate(this, credentials: dict[str, Any]) -> bool:
+        return this.guard().validate(credentials)
+
+    def attempt(this, credentials: dict[str, Any], remember: bool = False) -> bool:
+        """Sign in with credentials such as {'email': ..., 'password': ...}; True when they match."""
+        return this._stateful("attempt").attempt(credentials, remember)
+
+    def attemptWhen(this, credentials: dict[str, Any], callbacks: Callable | list[Callable], remember: bool = False) -> bool:
+        return this._stateful("attemptWhen").attemptWhen(credentials, callbacks, remember)
+
+    def once(this, credentials: dict[str, Any]) -> bool:
+        return this._stateful("once").once(credentials)
+
+    def login(this, user: Any, remember: bool = False) -> None:
+        this._stateful("login").login(user, remember)
+
+    def loginUsingId(this, identifier: Any, remember: bool = False) -> Any:
+        return this._stateful("loginUsingId").loginUsingId(identifier, remember)
+
+    def onceUsingId(this, identifier: Any) -> Any:
+        return this._stateful("onceUsingId").onceUsingId(identifier)
+
+    def viaRemember(this) -> bool:
+        return this._stateful("viaRemember").viaRemember()
+
+    def logout(this) -> None:
+        this._stateful("logout").logout()
+
+    def logoutCurrentDevice(this) -> None:
+        this._stateful("logoutCurrentDevice").logoutCurrentDevice()
+
+    def logoutOtherDevices(this, password: str) -> Any:
+        return this._stateful("logoutOtherDevices").logoutOtherDevices(password)
+
+    def _stateful(this, method: str) -> Any:
+        guard = this.guard()
+        if not hasattr(guard, method):
+            raise AttributeError(f"The {type(guard).__name__} guard has no {method}(): it keeps no session. "
+                                 f"Use a session guard, as the web guard is.")
+        return guard
+
     def __getattr__(this, name: str) -> Any:
         if name.startswith("_"):
             raise AttributeError(name)
