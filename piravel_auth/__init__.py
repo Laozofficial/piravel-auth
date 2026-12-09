@@ -28,19 +28,8 @@ from piravel_auth.hashing import Hash, HashManager
 from piravel_auth.http import Http, HttpClient, HttpResponse
 from piravel_auth.jwt import JwtGuard, Jwks
 from piravel_auth.manager import Auth, AuthManager, GateFacade as Gate, Password, RequestAuth
-from piravel_auth.passport import (
-    AuthorizationServer,
-    HasPassportTokens,
-    OAuthAccessToken,
-    OAuthAuthCode,
-    OAuthClient,
-    OAuthRefreshToken,
-    Passport,
-    PassportGuard,
-)
 from piravel_auth.passwords import PasswordBroker
 from piravel_auth.providers import ArrayUserProvider, ModelUserProvider, UserProvider
-from piravel_auth.sanctum import HasApiTokens, NewAccessToken, PersonalAccessToken, Sanctum, SanctumGuard
 from piravel_auth.socialite import AbstractProvider, Socialite, SocialiteManager, SocialiteUser
 from piravel_auth.services import (
     Auth0,
@@ -55,6 +44,29 @@ from piravel_auth.services import (
     Supabase,
     WorkOS,
 )
+
+# Sanctum and Passport keep their tokens in database tables through SnakeORM models, as Laravel's
+# keep theirs through Eloquent. They load on first use, so the rest of piravel-auth works with any
+# ORM, or none: `from piravel_auth import Sanctum` is what imports snakeorm.
+_LAZY = {
+    "AuthorizationServer": "passport", "HasPassportTokens": "passport", "OAuthAccessToken": "passport",
+    "OAuthAuthCode": "passport", "OAuthClient": "passport", "OAuthRefreshToken": "passport",
+    "Passport": "passport", "PassportGuard": "passport",
+    "HasApiTokens": "sanctum", "NewAccessToken": "sanctum", "PersonalAccessToken": "sanctum",
+    "Sanctum": "sanctum", "SanctumGuard": "sanctum",
+}
+
+
+def __getattr__(name: str):
+    moduleName = _LAZY.get(name)
+    if moduleName is None:
+        raise AttributeError(f"module 'piravel_auth' has no attribute {name!r}")
+    import importlib
+
+    value = getattr(importlib.import_module(f"piravel_auth.{moduleName}"), name)
+    globals()[name] = value
+    return value
+
 
 __version__ = "0.0.1"
 
