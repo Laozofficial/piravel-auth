@@ -103,6 +103,8 @@ status == Password.PASSWORD_RESET
 
 ## Sanctum: API tokens
 
+Sanctum and Passport keep their tokens in database tables through SnakeORM models, the way Laravel's keep theirs through Eloquent, so they need `pip install "piravel-auth[tokens]"`. They load on first use: guards, hashing, password resets, JWT, Socialite and the identity services work with any ORM, or none.
+
 ```python
 class User(Model, Authenticatable, HasApiTokens): ...
 
