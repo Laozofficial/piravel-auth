@@ -1,6 +1,6 @@
 """User providers: how a guard finds users and checks their passwords.
 
-The `model` provider is the normal one and talks to a SnakeORM model. The `array` provider
+The `model` provider is the normal one and talks to a VenomORM model. The `array` provider
 holds users in memory, for tests, prototypes and the first ten minutes of a tutorial.
 """
 
@@ -11,8 +11,8 @@ import hmac
 import secrets
 from typing import Any, Callable, Iterable
 
-from piravel_auth.authenticatable import GenericUser
-from piravel_auth.hashing import Hash, HashManager
+from venom_auth.authenticatable import GenericUser
+from venom_auth.hashing import Hash, HashManager
 
 
 class UserProvider:

@@ -5,10 +5,10 @@ from __future__ import annotations
 
 import pytest
 
-from snakeorm import DB, Model, Schema
+from venomorm import DB, Model, Schema
 
-from piravel_auth import Auth, Authenticatable, HasApiTokens, HasPassportTokens, Hash, Http, MustVerifyEmail
-from piravel_auth.manager import AuthManager
+from venom_auth import Auth, Authenticatable, HasApiTokens, HasPassportTokens, Hash, Http, MustVerifyEmail
+from venom_auth.manager import AuthManager
 
 # Fast hashes in tests, the way Laravel drops bcrypt to 4 rounds under phpunit
 Hash.configure({"driver": "pbkdf2", "pbkdf2": {"iterations": 2000}})

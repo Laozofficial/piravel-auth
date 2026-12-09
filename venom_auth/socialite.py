@@ -22,9 +22,9 @@ import time
 from typing import Any, Callable
 from urllib.parse import urlencode
 
-from piravel_auth import jwt
-from piravel_auth.exceptions import InvalidStateException, SocialiteException
-from piravel_auth.http import Http
+from venom_auth import jwt
+from venom_auth.exceptions import InvalidStateException, SocialiteException
+from venom_auth.http import Http
 
 
 class SocialiteUser:

@@ -2,7 +2,7 @@
 
 import pytest
 
-from piravel_auth import (
+from venom_auth import (
     ArrayUserProvider,
     Auth,
     AuthenticationException,
@@ -13,7 +13,7 @@ from piravel_auth import (
     Password,
     Policy,
 )
-from piravel_auth.access import Gate as GateClass
+from venom_auth.access import Gate as GateClass
 from tests.conftest import FakeCookies, FakeRequest, FakeSession, User
 
 

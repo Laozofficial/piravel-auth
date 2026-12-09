@@ -4,7 +4,7 @@
         fillable = ['name', 'email', 'password']
         hidden = ['password', 'remember_token']
 
-The mixin only reads attributes a SnakeORM model already has: the primary key, `password`
+The mixin only reads attributes a VenomORM model already has: the primary key, `password`
 and `remember_token`. Override the getters when the columns are named differently.
 """
 

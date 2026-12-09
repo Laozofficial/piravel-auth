@@ -7,9 +7,9 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from snakeorm import Schema
+from venomorm import Schema
 
-from piravel_auth import (
+from venom_auth import (
     OAuthError,
     Passport,
     PersonalAccessToken,
@@ -17,7 +17,7 @@ from piravel_auth import (
     TokenException,
     jwt,
 )
-from piravel_auth.passport import ClientRepository, OAuthAccessToken, pkceChallenge
+from venom_auth.passport import ClientRepository, OAuthAccessToken, pkceChallenge
 from tests.conftest import FakeCookies, FakeRequest, FakeSession, PassportUser, User
 
 

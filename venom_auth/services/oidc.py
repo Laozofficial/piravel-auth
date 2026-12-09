@@ -15,12 +15,12 @@ import secrets
 from typing import Any, Callable
 from urllib.parse import urlencode
 
-from piravel_auth import jwt
-from piravel_auth.authenticatable import GenericUser
-from piravel_auth.exceptions import TokenException
-from piravel_auth.guards import Guard
-from piravel_auth.http import Http
-from piravel_auth.providers import UserProvider
+from venom_auth import jwt
+from venom_auth.authenticatable import GenericUser
+from venom_auth.exceptions import TokenException
+from venom_auth.guards import Guard
+from venom_auth.http import Http
+from venom_auth.providers import UserProvider
 
 
 class OidcClient:

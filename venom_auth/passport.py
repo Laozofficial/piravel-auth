@@ -22,13 +22,13 @@ from datetime import datetime, timedelta
 from typing import Any, Callable
 from urllib.parse import urlencode
 
-from snakeorm import Model
+from venomorm import Model
 
-from piravel_auth import jwt
-from piravel_auth.exceptions import OAuthError, TokenException
-from piravel_auth.guards import Guard
-from piravel_auth.hashing import Hash
-from piravel_auth.providers import UserProvider
+from venom_auth import jwt
+from venom_auth.exceptions import OAuthError, TokenException
+from venom_auth.guards import Guard
+from venom_auth.hashing import Hash
+from venom_auth.providers import UserProvider
 
 DATE = "%Y-%m-%d %H:%M:%S"
 

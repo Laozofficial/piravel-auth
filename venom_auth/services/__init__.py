@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from piravel_auth import jwt
-from piravel_auth.providers import UserProvider
-from piravel_auth.services.oidc import JwksGuard, OidcClient
-from piravel_auth.services.providers import SERVICES, Auth0, Clerk, Cognito, Firebase, GenericOidc, Keycloak, Okta, Supabase, buildService
-from piravel_auth.services.workos import WorkOS, WorkOSGuard, workosGuard
+from venom_auth import jwt
+from venom_auth.providers import UserProvider
+from venom_auth.services.oidc import JwksGuard, OidcClient
+from venom_auth.services.providers import SERVICES, Auth0, Clerk, Cognito, Firebase, GenericOidc, Keycloak, Okta, Supabase, buildService
+from venom_auth.services.workos import WorkOS, WorkOSGuard, workosGuard
 
 __all__ = ["OidcClient", "JwksGuard", "WorkOS", "WorkOSGuard", "Auth0", "Clerk", "Firebase", "Supabase", "Okta", "Keycloak",
            "Cognito", "GenericOidc", "SERVICES", "buildService", "serviceGuardFactory"]

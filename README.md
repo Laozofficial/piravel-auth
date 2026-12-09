@@ -1,7 +1,7 @@
-# piravel-auth
+# venom-auth
 
 Every way a web app logs people in, with Laravel's names, in Python. The authentication layer
-of [Piravel](https://github.com/Laozofficial/piravel), usable on its own.
+of [Venom](https://github.com/Laozofficial/venom), usable on its own.
 
 | You want | Use | Laravel name |
 | --- | --- | --- |
@@ -15,11 +15,11 @@ of [Piravel](https://github.com/Laozofficial/piravel), usable on its own.
 | A hosted identity service | `WorkOS`, `Auth0`, `Clerk`, `Firebase`, `Supabase`, `Okta`, `Keycloak`, `Cognito`, any OIDC issuer | (none) |
 
 ```powershell
-pip install "git+https://github.com/Laozofficial/piravel-auth"
-pip install "piravel-auth[bcrypt]"      # or [argon2], [rsa] for RSA/ES256 signing, [all]
+pip install "git+https://github.com/Laozofficial/venom-auth"
+pip install "venom-auth[bcrypt]"      # or [argon2], [rsa] for RSA/ES256 signing, [all]
 ```
 
-Nothing is required beyond SnakeORM. Password hashing is PBKDF2 from the standard library;
+Nothing is required beyond VenomORM. Password hashing is PBKDF2 from the standard library;
 HS256 JWTs sign and verify with the standard library; RS256 tokens from WorkOS, Auth0, Clerk,
 Firebase and friends verify with the standard library too.
 
@@ -103,7 +103,7 @@ status == Password.PASSWORD_RESET
 
 ## Sanctum: API tokens
 
-Sanctum and Passport keep their tokens in database tables through SnakeORM models, the way Laravel's keep theirs through Eloquent, so they need `pip install "piravel-auth[tokens]"`. They load on first use: guards, hashing, password resets, JWT, Socialite and the identity services work with any ORM, or none.
+Sanctum and Passport keep their tokens in database tables through VenomORM models, the way Laravel's keep theirs through Eloquent, so they need `pip install "venom-auth[tokens]"`. They load on first use: guards, hashing, password resets, JWT, Socialite and the identity services work with any ORM, or none.
 
 ```python
 class User(Model, Authenticatable, HasApiTokens): ...
