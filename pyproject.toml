@@ -27,12 +27,12 @@ dependencies = []
 
 [project.optional-dependencies]
 # Sanctum and Passport keep their tokens in tables through SnakeORM models: pip install piravel-auth[tokens]
-tokens = ["snakeorm>=0.0.1"]
+tokens = ["snakeorm>=0.0.1,<0.1"]
 bcrypt = ["bcrypt>=4"]
 argon2 = ["argon2-cffi>=23"]
 rsa = ["cryptography>=42"]
-all = ["bcrypt>=4", "argon2-cffi>=23", "cryptography>=42", "snakeorm>=0.0.1"]
-dev = ["pytest>=8", "ruff>=0.6", "cryptography>=42", "snakeorm>=0.0.1"]
+all = ["bcrypt>=4", "argon2-cffi>=23", "cryptography>=42", "snakeorm>=0.0.1,<0.1"]
+dev = ["pytest>=8", "ruff>=0.6", "cryptography>=42", "snakeorm>=0.0.1,<0.1"]
 
 [project.urls]
 Homepage = "https://github.com/Laozofficial/piravel-auth"
