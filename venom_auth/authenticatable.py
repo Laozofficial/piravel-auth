@@ -4,6 +4,8 @@
         fillable = ['name', 'email', 'password']
         hidden = ['password', 'remember_token']
 
+It brings Authorizable along, so `user.can('update', post)` asks the Gate about that user.
+
 The mixin only reads attributes a VenomORM model already has: the primary key, `password`
 and `remember_token`. Override the getters when the columns are named differently.
 """
@@ -14,7 +16,34 @@ from datetime import datetime
 from typing import Any
 
 
-class Authenticatable:
+class Authorizable:
+    """Laravel's Authorizable: ask the Gate about this user, whoever is logged in.
+
+        if user.can('update', post): ...
+        user.cannot('delete', post)
+        user.canAny(['update', 'delete'], post)
+    """
+
+    def can(this, abilities: str | list[str], arguments: Any = None) -> bool:
+        return _gateFor(this).check(abilities, arguments)
+
+    def canAny(this, abilities: list[str], arguments: Any = None) -> bool:
+        return _gateFor(this).any(abilities, arguments)
+
+    def cant(this, abilities: str | list[str], arguments: Any = None) -> bool:
+        return not this.can(abilities, arguments)
+
+    def cannot(this, abilities: str | list[str], arguments: Any = None) -> bool:
+        return not this.can(abilities, arguments)
+
+
+def _gateFor(user: Any):
+    from venom_auth.manager import manager
+
+    return manager.gate.forUser(user)
+
+
+class Authenticatable(Authorizable):
     def getAuthIdentifierName(this) -> str:
         getKeyName = getattr(this, "getKeyName", None)
         return getKeyName() if callable(getKeyName) else "id"

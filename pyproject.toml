@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "venom-auth"
-version = "0.0.4"
+version = "0.0.5"
 description = "Authentication for Venom: sessions, API tokens, JWT, an OAuth2 server, social login, and hosted providers like WorkOS, Auth0, Clerk, Firebase and Supabase."
 readme = "README.md"
 license = { file = "LICENSE" }

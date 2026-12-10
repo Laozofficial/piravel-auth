@@ -156,6 +156,24 @@ def test_gate_abilities_policies_and_guests(scope, alice):
     assert Gate.denies("update", post)                                 # but not update()
 
 
+def test_users_can_and_cannot(scope, alice):
+    gate = scope.manager.gate
+    gate.define("edit-settings", lambda user: bool(user.is_admin))
+    gate.policy(dict, PostPolicy)
+    bob = User.create({"name": "Bob", "email": "bob@example.com", "password": Hash.make("x")})
+    post = {"user_id": alice.id, "published": False}
+
+    # asked about the user it is called on, logged in or not
+    assert alice.can("update", post) and not alice.cannot("update", post)
+    assert bob.cannot("update", post) and bob.cant("update", post)
+    assert bob.canAny(["update", "view"], {"user_id": 99, "published": True})
+    assert not bob.can(["update", "view"], post)
+    assert alice.cannot("edit-settings")
+
+    scope.login(bob)
+    assert alice.can("update", post) and Gate.denies("update", post)
+
+
 def test_gate_before_after_and_resource():
     gate = GateClass(lambda: GenericUser({"id": 1}))
     gate.before(lambda user, ability: True if ability == "anything" else None)
