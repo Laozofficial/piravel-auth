@@ -11,6 +11,12 @@ read and patched:
 
 ## [Unreleased]
 
+## [0.0.5] - 2026-12-10
+
+### Added
+
+- `Authorizable`, Laravel's trait of the same name: `user.can('update', post)`, `user.cannot(...)`, `user.cant(...)` and `user.canAny([...], post)` ask the Gate about that user, whoever is logged in. `Authenticatable` includes it, so every user model has these methods.
+
 ## [0.0.3] - 2026-12-10
 
 ### Added

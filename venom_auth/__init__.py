@@ -14,7 +14,7 @@
 from venom_auth import jwt
 from venom_auth.access import Gate as GateClass
 from venom_auth.access import Policy, Response
-from venom_auth.authenticatable import Authenticatable, GenericUser, MustVerifyEmail
+from venom_auth.authenticatable import Authenticatable, Authorizable, GenericUser, MustVerifyEmail
 from venom_auth.exceptions import (
     AuthenticationException,
     AuthorizationException,
@@ -68,11 +68,11 @@ def __getattr__(name: str):
     return value
 
 
-__version__ = "0.0.4"
+__version__ = "0.0.5"
 
 __all__ = [
     "AbstractProvider", "ArrayUserProvider", "Auth", "Auth0", "AuthManager", "AuthenticationException",
-    "Authenticatable", "AuthorizationException", "AuthorizationServer", "Clerk", "Cognito", "Firebase", "Gate",
+    "Authenticatable", "AuthorizationException", "Authorizable", "AuthorizationServer", "Clerk", "Cognito", "Firebase", "Gate",
     "GateClass", "GenericOidc", "GenericUser", "Guard", "HasApiTokens", "HasPassportTokens", "Hash", "HashManager",
     "Http", "HttpClient", "HttpResponse", "InvalidStateException", "Jwks", "JwksGuard", "JwtGuard", "Keycloak",
     "ModelUserProvider", "MustVerifyEmail", "NewAccessToken", "OAuthAccessToken", "OAuthAuthCode", "OAuthClient",
