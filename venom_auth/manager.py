@@ -215,6 +215,16 @@ class RequestAuth:
     def gate(this) -> Gate:
         return this.manager.gate
 
+    def __call__(this, guard: str | None = None) -> "RequestAuth":
+        """auth() is auth, as Laravel's auth() helper is: `auth().user()` and `auth.user()` both work.
+        auth('api') switches to that guard for this request, like Auth::shouldUse('api')."""
+        if guard is None:
+            return this
+        scoped = RequestAuth(this.manager, this.request, this.session, this.cookies)
+        scoped.guards = this.guards
+        scoped._shouldUse = guard
+        return scoped
+
     # The default guard's methods, written out so editors and type checkers know them.
     # Anything else a guard offers still reaches it through __getattr__ below.
 
